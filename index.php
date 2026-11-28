@@ -8,7 +8,7 @@ require_once 'config.inc.php';
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
-
+require_once 'extensiones/ext_alejandrosanz.inc.php';
 
 // =========================================================================
 // PROCESAMIENTO Y VALIDACIÓN DE FORMULARIOS EN EL SERVIDOR ($_POST / $_GET)
@@ -166,6 +166,8 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         // ZONA DE RENDERIZADO DE TU EXTENSIÓN
         // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
         // =================================================================
+        $productos_filtrados_alejandrosanz = filtrarProductosAlejandroSanz($catalogo_alejandrosanz, $categoria_seleccionada);
+        echo renderizarCatalogoAlejandroSanz($productos_filtrados_alejandrosanz);
         ?>
     </section>
 
