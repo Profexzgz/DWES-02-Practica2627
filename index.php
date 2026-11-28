@@ -6,6 +6,7 @@ require_once 'config.inc.php';
 // ZONA DE INCLUSIÓN DE TU EXTENSIÓN
 // Aquí debes incluir tu archivo de extensión usando require_once o include_once
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
+require_once 'extensiones/ext_isabel.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
 
@@ -165,6 +166,7 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         // =================================================================
         // ZONA DE RENDERIZADO DE TU EXTENSIÓN
         // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
+        echo renderizarCatalogoIsabel($catalogo_isabel, $categoria_seleccionada);
         // =================================================================
         ?>
     </section>
