@@ -8,7 +8,7 @@ require_once 'config.inc.php';
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
-
+require_once 'extensiones/ext_edu.inc.php';
 
 // =========================================================================
 // PROCESAMIENTO Y VALIDACIÓN DE FORMULARIOS EN EL SERVIDOR ($_POST / $_GET)
@@ -121,6 +121,11 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
                     <option value="Redes" <?php echo $categoria_seleccionada === 'Redes' ? 'selected' : ''; ?>>Redes</option>
                     <option value="Libros" <?php echo $categoria_seleccionada === 'Libros' ? 'selected' : ''; ?>>Libros</option>
                     <option value="Almacenamiento" <?php echo $categoria_seleccionada === 'Almacenamiento' ? 'selected' : ''; ?>>Almacenamiento</option>
+                    <option value="Procesadores" <?php echo $categoria_seleccionada === 'Procesadores' ? 'selected' : ''; ?>>Procesadores</option>
+                    <option value="Placas Base" <?php echo $categoria_seleccionada === 'Placas Base' ? 'selected' : ''; ?>>Placas Base</option>
+                    <option value="Memorias RAM" <?php echo $categoria_seleccionada === 'Memorias RAM' ? 'selected' : ''; ?>>Memorias RAM</option>
+                    <option value="Tarjetas Gráficas" <?php echo $categoria_seleccionada === 'Tarjetas Gráficas' ? 'selected' : ''; ?>>Tarjetas Gráficas</option>
+                    <option value="Refrigeración" <?php echo $categoria_seleccionada === 'Refrigeración' ? 'selected' : ''; ?>>Refrigeración</option>
                 </select>
                 <button type="submit" style="width:auto; padding:0.5rem 1.2rem;">Filtrar</button>
             </form>
@@ -166,6 +171,8 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         // ZONA DE RENDERIZADO DE TU EXTENSIÓN
         // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
         // =================================================================
+        $productos_filtrados_edu = filtrarProductosEdu($catalogo_edu, $categoria_seleccionada);
+        echo renderizarCatalogoEdu($productos_filtrados_edu);
         ?>
     </section>
 
