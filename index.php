@@ -3,12 +3,12 @@
 require_once 'config.inc.php';
 
 // =========================================================================
-// ZONA DE INCLUSIÓN DE TU EXTENSIÓN
-// Aquí debes incluir tu archivo de extensión usando require_once o include_once
+// ZONA DE INCLUSIÓN DE MI EXTENSIÓN
+// Aquí incluyo el archivo de extensión usando require_once o include_once
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
-
+require_once 'extensiones/ext_carlos.inc.php';
 
 // =========================================================================
 // PROCESAMIENTO Y VALIDACIÓN DE FORMULARIOS EN EL SERVIDOR ($_POST / $_GET)
@@ -163,9 +163,13 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         echo renderizarCatalogoEjemplo($productos_filtrados_ejemplo);
 
         // =================================================================
-        // ZONA DE RENDERIZADO DE TU EXTENSIÓN
-        // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
+        // ZONA DE RENDERIZADO DE MI EXTENSIÓN
+        // Aquí llamo a las funciones para filtrar y mostrar mis productos
         // =================================================================
+        $productos_filtrados_carlos =
+        filtrarProductosCarlos($catalogo_carlos, $categoria_seleccionada);
+
+        echo renderizarCatalogoCarlos($productos_filtrados_carlos);
         ?>
     </section>
 
