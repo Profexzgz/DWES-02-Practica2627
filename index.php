@@ -7,6 +7,7 @@ require_once 'config.inc.php';
 // Aquí debes incluir tu archivo de extensión usando require_once o include_once
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
+require_once 'extensiones/ext_jabaselga.inc.php';
 require_once 'extensiones/ext_ejemplo.inc.php';
 
 
@@ -121,6 +122,7 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
                     <option value="Redes" <?php echo $categoria_seleccionada === 'Redes' ? 'selected' : ''; ?>>Redes</option>
                     <option value="Libros" <?php echo $categoria_seleccionada === 'Libros' ? 'selected' : ''; ?>>Libros</option>
                     <option value="Almacenamiento" <?php echo $categoria_seleccionada === 'Almacenamiento' ? 'selected' : ''; ?>>Almacenamiento</option>
+                    <option value="Procesadores" <?php echo $categoria_seleccionada === 'Procesadores' ? 'selected' : ''; ?>>Procesadores </option>
                 </select>
                 <button type="submit" style="width:auto; padding:0.5rem 1.2rem;">Filtrar</button>
             </form>
@@ -166,6 +168,9 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         // ZONA DE RENDERIZADO DE TU EXTENSIÓN
         // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
         // =================================================================
+        $productos_filtrados_jabaselga = filtrarProductosJABaselga($catalogo_jabaselga, $categoria_seleccionada);
+        echo renderizarCatalogoJABaselga($productos_filtrados_jabaselga);
+
         ?>
     </section>
 
@@ -178,6 +183,9 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
     <pre><?php print_r($GLOBALS['extensiones_cargadas']); ?></pre>
     <h4>3. Datos recibidos por POST / GET:</h4>
     <pre><?php var_dump(['GET' => $_GET, 'POST' => $_POST]); ?></pre>
+    <h4>4. Contenido de _SERVER:</h4>
+    <pre><?php var_dump($_SERVER); ?></pre>
+    
 </details>
 </body>
 </html>
