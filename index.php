@@ -8,6 +8,7 @@ require_once 'config.inc.php';
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
+require_once 'extensiones/ext_alberto.inc.php';
 
 
 // =========================================================================
@@ -161,6 +162,8 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         // Renderizado de la extensión de ejemplo del profesor
         $productos_filtrados_ejemplo = filtrarProductosEjemplo($catalogo_ejemplo, $categoria_seleccionada);
         echo renderizarCatalogoEjemplo($productos_filtrados_ejemplo);
+        $productos_filtrados_alberto = filtrarProductosAlberto($catalogo_alberto, $categoria_seleccionada);
+        echo renderizarCatalogoAlberto($productos_filtrados_alberto);
 
         // =================================================================
         // ZONA DE RENDERIZADO DE TU EXTENSIÓN
