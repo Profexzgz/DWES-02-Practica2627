@@ -7,7 +7,7 @@ require_once 'config.inc.php';
 // Aquí debes incluir tu archivo de extensión usando require_once o include_once
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
-require_once 'extensiones/ext_ejemplo.inc.php';
+require_once 'extensiones/ext_abm.inc.php';
 
 
 // =========================================================================
@@ -120,7 +120,8 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
                     <option value="Servidores" <?php echo $categoria_seleccionada === 'Servidores' ? 'selected' : ''; ?>>Servidores</option>
                     <option value="Redes" <?php echo $categoria_seleccionada === 'Redes' ? 'selected' : ''; ?>>Redes</option>
                     <option value="Libros" <?php echo $categoria_seleccionada === 'Libros' ? 'selected' : ''; ?>>Libros</option>
-                    <option value="Almacenamiento" <?php echo $categoria_seleccionada === 'Almacenamiento' ? 'selected' : ''; ?>>Almacenamiento</option>
+                    <option value="Periféricos" <?php echo $categoria_seleccionada === 'Periféricos' ? 'selected' : ''; ?>>Periféricos</option>
+                    <option value="Hardware" <?php echo $categoria_seleccionada === 'Hardware' ? 'selected' : ''; ?>>Hardware</option>
                 </select>
                 <button type="submit" style="width:auto; padding:0.5rem 1.2rem;">Filtrar</button>
             </form>
@@ -159,8 +160,8 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
     <section class="grid-productos">
         <?php
         // Renderizado de la extensión de ejemplo del profesor
-        $productos_filtrados_ejemplo = filtrarProductosEjemplo($catalogo_ejemplo, $categoria_seleccionada);
-        echo renderizarCatalogoEjemplo($productos_filtrados_ejemplo);
+        $productos_filtrados_ejemplo = filtrarProductosAbm($catalogo_abm, $categoria_seleccionada);
+        echo renderizarCatalogoAbm($productos_filtrados_ejemplo);
 
         // =================================================================
         // ZONA DE RENDERIZADO DE TU EXTENSIÓN
