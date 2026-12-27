@@ -8,6 +8,7 @@ require_once 'config.inc.php';
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
+require_once 'extensiones/ext_carmenbr.inc.php'; //extensión de Carmen Bescós Ruiz
 
 
 // =========================================================================
@@ -163,8 +164,9 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         echo renderizarCatalogoEjemplo($productos_filtrados_ejemplo);
 
         // =================================================================
-        // ZONA DE RENDERIZADO DE TU EXTENSIÓN
-        // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
+        // ZONA DE RENDERIZADO DE LA EXTENSION DE CARMEN BESCOS
+        $productos_filtrados_carmen = filtrarProductosCarmen($catalogo_carmen, $categoria_seleccionada);
+        echo renderizarCatalogoCarmen($productos_filtrados_carmen);
         // =================================================================
         ?>
     </section>
