@@ -8,7 +8,7 @@ require_once 'config.inc.php';
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
-
+require_once 'extensiones/ext_noeliagarrido.inc.php';
 
 // =========================================================================
 // PROCESAMIENTO Y VALIDACIÓN DE FORMULARIOS EN EL SERVIDOR ($_POST / $_GET)
@@ -121,6 +121,11 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
                     <option value="Redes" <?php echo $categoria_seleccionada === 'Redes' ? 'selected' : ''; ?>>Redes</option>
                     <option value="Libros" <?php echo $categoria_seleccionada === 'Libros' ? 'selected' : ''; ?>>Libros</option>
                     <option value="Almacenamiento" <?php echo $categoria_seleccionada === 'Almacenamiento' ? 'selected' : ''; ?>>Almacenamiento</option>
+
+                    <option value="Herramientas" <?php echo $categoria_seleccionada === 'Herramientas' ? 'selected' : ''; ?>>Herramientas</option>
+                    <option value="Audio" <?php echo $categoria_seleccionada === 'Audio' ? 'selected' : ''; ?>>Audio</option>
+                    <option value="Cables" <?php echo $categoria_seleccionada === 'Cables' ? 'selected' : ''; ?>>Cables</option>
+
                 </select>
                 <button type="submit" style="width:auto; padding:0.5rem 1.2rem;">Filtrar</button>
             </form>
@@ -166,6 +171,10 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         // ZONA DE RENDERIZADO DE TU EXTENSIÓN
         // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
         // =================================================================
+
+        $productos_filtrados_noelia = filtrarProductosNoelia($catalogo_noelia, $categoria_seleccionada);
+        echo renderizarCatalogoNoelia($productos_filtrados_noelia);        
+
         ?>
     </section>
 
