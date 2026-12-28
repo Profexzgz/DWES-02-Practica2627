@@ -1,6 +1,7 @@
 <?php
 // Carga de configuración y arranque de sesión
 require_once 'config.inc.php';
+require_once 'extensiones/ext_ruben.inc.php';
 
 // =========================================================================
 // ZONA DE INCLUSIÓN DE TU EXTENSIÓN
@@ -121,6 +122,8 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
                     <option value="Redes" <?php echo $categoria_seleccionada === 'Redes' ? 'selected' : ''; ?>>Redes</option>
                     <option value="Libros" <?php echo $categoria_seleccionada === 'Libros' ? 'selected' : ''; ?>>Libros</option>
                     <option value="Almacenamiento" <?php echo $categoria_seleccionada === 'Almacenamiento' ? 'selected' : ''; ?>>Almacenamiento</option>
+                    <option value="Perifericos" <?php echo $categoria_seleccionada === 'Perifericos' ? 'selected' : ''; ?>>Perifericos</option>
+                    <option value="Hardware" <?php echo $categoria_seleccionada === 'Hardware' ? 'selected' : ''; ?>>Hardware</option>
                 </select>
                 <button type="submit" style="width:auto; padding:0.5rem 1.2rem;">Filtrar</button>
             </form>
@@ -157,16 +160,15 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
 
     <h2>📦 Productos disponibles</h2>
     <section class="grid-productos">
-        <?php
-        // Renderizado de la extensión de ejemplo del profesor
-        $productos_filtrados_ejemplo = filtrarProductosEjemplo($catalogo_ejemplo, $categoria_seleccionada);
-        echo renderizarCatalogoEjemplo($productos_filtrados_ejemplo);
+   <?php
+    // Renderizado de la extensión de ejemplo del profesor
+    $productos_filtrados_ejemplo = filtrarProductosEjemplo($catalogo_ejemplo, $categoria_seleccionada);
+    echo renderizarCatalogoEjemplo($productos_filtrados_ejemplo);
 
-        // =================================================================
-        // ZONA DE RENDERIZADO DE TU EXTENSIÓN
-        // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
-        // =================================================================
-        ?>
+    // Renderizado de mi propia extensión
+    $productos_filtrados_ruben = filtrarProductosRuben($catalogo_ruben, $categoria_seleccionada);
+    echo renderizarCatalogoRuben($productos_filtrados_ruben);
+?>
     </section>
 
 </div>
