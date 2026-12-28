@@ -161,17 +161,25 @@ function filtrarProductosCgq(
  * @param array $productosCgq Productos que se mostrarán.
  * @return string HTML generado.
  */
+
+/**
+ * Función 4: Genera las tarjetas HTML del catálogo.
+ *
+ * Utiliza variables globales, condicionales, switch,
+ * HEREDOC y formularios POST compatibles con el carrito.
+ *
+ * @param array $productosCgq Productos que se mostrarán.
+ * @return string HTML generado.
+ */
 function renderizarCatalogoCgq(array $productosCgq): string
 {
-    // Accedemos a las variables globales de config.inc.php
     global $alerta_stock_bajo, $descuento_global;
 
     $htmlCgq = '';
 
     foreach ($productosCgq as $productoCgq) {
 
-        // Aplicamos la oferta flash al producto por referencia.
-        // Se trabaja sobre la copia local del elemento del catálogo.
+        // Aplicamos la oferta flash por referencia.
         aplicarOfertaFlashCgq(
             $productoCgq,
             $descuento_global
@@ -182,14 +190,13 @@ function renderizarCatalogoCgq(array $productosCgq): string
             $productoCgq['precio_base']
         );
 
-        // Formateamos el precio utilizando la moneda global.
         $precioFormateadoCgq = sprintf(
             '%.2f %s',
             $precioFinalCgq,
             MONEDA
         );
 
-        // Controlamos el estado del stock.
+        // Comprobamos el estado del stock.
         if ($productoCgq['stock'] <= 0) {
 
             $badgeStockCgq =
@@ -197,9 +204,7 @@ function renderizarCatalogoCgq(array $productosCgq): string
 
             $botonDisabledCgq = 'disabled';
 
-        } elseif (
-            $productoCgq['stock'] <= $alerta_stock_bajo
-        ) {
+        } elseif ($productoCgq['stock'] <= $alerta_stock_bajo) {
 
             $badgeStockCgq =
                 "<span class='badge badge-bajo'>¡Últimas {$productoCgq['stock']} uds!</span>";
@@ -214,7 +219,7 @@ function renderizarCatalogoCgq(array $productosCgq): string
             $botonDisabledCgq = '';
         }
 
-        // Asignamos un icono según la categoría.
+        // Icono según la categoría.
         switch ($productoCgq['categoria']) {
 
             case 'Servidores':
@@ -238,7 +243,7 @@ function renderizarCatalogoCgq(array $productosCgq): string
                 break;
         }
 
-        // Preparamos las clases y etiquetas de la tarjeta.
+        // Preparamos las clases de la tarjeta.
         $claseDestacadoCgq = $productoCgq['destacado']
             ? 'card-destacada'
             : '';
@@ -247,7 +252,7 @@ function renderizarCatalogoCgq(array $productosCgq): string
             ? '<span class="tag-oferta">OFERTA FLASH</span>'
             : '';
 
-        // Escapamos los datos que se incorporan al HTML.
+        // Escapamos los datos antes de mostrarlos.
         $actionUrlCgq = htmlspecialchars(
             $_SERVER['PHP_SELF'],
             ENT_QUOTES,
@@ -278,31 +283,62 @@ function renderizarCatalogoCgq(array $productosCgq): string
             'UTF-8'
         );
 
-        // Construimos la tarjeta HTML utilizando HEREDOC.
+        // Generamos la tarjeta completa mediante HEREDOC.
         $htmlCgq .= <<<HTML
-            <form method="POST" action="{$actionUrlCgq}" class="form-carrito">
+        <article class="card {$claseDestacadoCgq}">
+
+            <div class="card-header">
+                <span class="categoria">
+                    {$iconoCatCgq} {$categoriaCgq}
+                </span>
+
+                {$etiquetaOfertaCgq}
+            </div>
+
+            <h3>{$nombreCgq}</h3>
+
+            <p class="proveedor">
+                Proveedor: <strong>{$nombreProveedorCgq}</strong>
+            </p>
+
+            <div class="card-meta">
+                {$badgeStockCgq}
+
+                <span class="precio">
+                    {$precioFormateadoCgq}
+                    <small>(IVA incl.)</small>
+                </span>
+            </div>
+
+            <form method="POST"
+                  action="{$actionUrlCgq}"
+                  class="form-carrito">
 
                 <input type="hidden" name="accion" value="agregar">
 
                 <input type="hidden"
-                    name="prod_id"
-                    value="{$idCgq}">
+                       name="prod_id"
+                       value="{$idCgq}">
 
                 <input type="hidden"
-                    name="prod_nombre"
-                    value="{$nombreCgq}">
+                       name="prod_nombre"
+                       value="{$nombreCgq}">
 
                 <input type="hidden"
-                    name="prod_precio"
-                    value="{$precioFinalCgq}">
+                       name="prod_precio"
+                       value="{$precioFinalCgq}">
 
                 <button type="submit" {$botonDisabledCgq}>
                     Añadir al carrito
                 </button>
 
             </form>
-        HTML;
+
+        </article>
+HTML;
     }
 
     return $htmlCgq;
 }
+
+
