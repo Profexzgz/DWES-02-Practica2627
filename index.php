@@ -8,7 +8,7 @@ require_once 'config.inc.php';
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
-
+require_once 'extensiones/ext_cgq.inc.php';
 
 // =========================================================================
 // PROCESAMIENTO Y VALIDACIÓN DE FORMULARIOS EN EL SERVIDOR ($_POST / $_GET)
