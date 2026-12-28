@@ -1,4 +1,3 @@
-
 <?php
 /**
  * EXTENSIÓN PROPIA - CGQ
@@ -281,62 +280,28 @@ function renderizarCatalogoCgq(array $productosCgq): string
 
         // Construimos la tarjeta HTML utilizando HEREDOC.
         $htmlCgq .= <<<HTML
-        <article class="card {$claseDestacadoCgq}">
+            <form method="POST" action="{$actionUrlCgq}" class="form-carrito">
 
-            <div class="card-header">
-                <span class="categoria">
-                    {$iconoCatCgq} {$categoriaCgq}
-                </span>
-
-                {$etiquetaOfertaCgq}
-            </div>
-
-            <h3>{$nombreCgq}</h3>
-
-            <p class="proveedor">
-                Proveedor:
-                <strong>{$nombreProveedorCgq}</strong>
-            </p>
-
-            <div class="card-meta">
-
-                {$badgeStockCgq}
-
-                <span class="precio">
-                    {$precioFormateadoCgq}
-                    <small>(IVA incl.)</small>
-                </span>
-
-            </div>
-
-            <form method="POST"
-                  action="{$actionUrlCgq}"
-                  class="form-carrito">
+                <input type="hidden" name="accion" value="agregar">
 
                 <input type="hidden"
-                       name="accion"
-                       value="agregar">
+                    name="prod_id"
+                    value="{$idCgq}">
 
                 <input type="hidden"
-                       name="prod_id"
-                       value="{$idCgq}">
+                    name="prod_nombre"
+                    value="{$nombreCgq}">
 
                 <input type="hidden"
-                       name="prod_nombre"
-                       value="{$nombreCgq}">
-
-                <input type="hidden"
-                       name="prod_precio"
-                       value="{$precioFinalCgq}">
+                    name="prod_precio"
+                    value="{$precioFinalCgq}">
 
                 <button type="submit" {$botonDisabledCgq}>
                     Añadir al carrito
                 </button>
 
             </form>
-
-        </article>
-HTML;
+        HTML;
     }
 
     return $htmlCgq;
