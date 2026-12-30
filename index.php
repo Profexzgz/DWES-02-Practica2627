@@ -8,6 +8,7 @@ require_once 'config.inc.php';
 // Ejemplo: require_once 'extensiones/ext_tunombre.inc.php';
 // =========================================================================
 require_once 'extensiones/ext_ejemplo.inc.php';
+require_once 'extensiones/ext_angel.inc.php';
 
 
 // =========================================================================
@@ -166,6 +167,8 @@ foreach ($_SESSION['carrito'] as $item_carrito) {
         // ZONA DE RENDERIZADO DE TU EXTENSIÓN
         // Aquí debes llamar a tus funciones para filtrar y mostrar tus productos
         // =================================================================
+        $productos_filtrados_angel = filtrarProductosAngel($catalogo_angel, $categoria_seleccionada);
+        echo renderizarCatalogoAngel($productos_filtrados_angel);
         ?>
     </section>
 
